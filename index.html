@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Super Math Bros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+    <style>
+      /* Custom font application */
+      body {
+        font-family: 'M PLUS Rounded 1c', sans-serif;
+        touch-action: manipulation; /* Prevent double-tap zoom */
+        overflow: hidden; /* Prevent scrolling */
+        background-color: #202020;
+      }
+      .font-pixel {
+        font-family: 'Press Start 2P', cursive;
+      }
+      /* Custom animations */
+      @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        50% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+        100% { transform: translateY(-60px) scale(1); opacity: 0; }
+      }
+      .animate-float-up {
+        animation: floatUp 1s forwards;
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      .animate-blink {
+        animation: blink 2s infinite;
+      }
+      @keyframes shakeRed {
+        0% { transform: translateX(0); filter: brightness(1); }
+        20% { transform: translateX(-10px); filter: brightness(3) sepia(1) hue-rotate(-50deg) saturate(5); }
+        40% { transform: translateX(10px); }
+        60% { transform: translateX(-10px); filter: brightness(3) sepia(1) hue-rotate(-50deg) saturate(5); }
+        80% { transform: translateX(10px); }
+        100% { transform: translateX(0); filter: brightness(1); }
+      }
+      .animate-shake-red {
+        animation: shakeRed 0.5s ease-in-out;
+      }
+      @keyframes run-bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-3px); }
+      }
+      .animate-run {
+        animation: run-bounce 0.15s infinite alternate;
+      }
+      @keyframes shootFire {
+        0% { transform: translateX(0); opacity: 1; }
+        100% { transform: translateX(-500px); opacity: 0; }
+      }
+      .animate-fireball {
+        animation: shootFire 1s linear forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
